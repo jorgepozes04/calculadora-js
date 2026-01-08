@@ -1,0 +1,93 @@
+/* 1. Reset básico para remover margens padrão do navegador */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 2. Definir o corpo para ter a altura total da tela */
+body {
+  height: 100vh; /* 100% da altura da visualização */
+  width: 100vw; /* 100% da largura da visualização */
+  font-family: Arial, sans-serif;
+  overflow: hidden; /* Evita barras de rolagem indesejadas */
+}
+
+/* 3. O Container principal vira um Grid que ocupa tudo */
+.container {
+  height: 100%;
+  width: 100%;
+  display: grid;
+  /* Define áreas: Visor no topo, Números e Operações abaixo */
+  grid-template-areas:
+    "visor visor"
+    "numeros operacoes";
+  /* Define tamanhos: Visor ocupa 20% da altura, o resto 80% */
+  grid-template-rows: 20% 80%;
+  /* Define larguras: Números ocupam 75%, Operações 25% */
+  grid-template-columns: 3fr 1fr;
+}
+
+/* 4. Estilizando a área do visor */
+.output {
+  grid-area: visor;
+  background-color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 20px;
+}
+
+.output input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 3rem; /* Texto grande */
+  text-align: right;
+  outline: none;
+}
+
+/* 5. Estilizando os botões numéricos */
+.buttons-container {
+  grid-area: numeros;
+  display: grid;
+  /* Cria 3 colunas de tamanho igual para os números */
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* 6. Estilizando as operações */
+.operations {
+  grid-area: operacoes;
+  display: flex;
+  flex-direction: column; /* Coloca um operador embaixo do outro */
+}
+
+/* 7. Estilo geral para todos os botões para preencherem o espaço */
+button {
+  width: 100%;
+  height: 100%; /* Isso faz o botão esticar até o limite da célula */
+  font-size: 2rem;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  background-color: #f0f0f0;
+}
+
+/* Opcional: Cores diferentes para operações */
+.operations button {
+  background-color: #ff9500;
+  color: white;
+  border: 1px solid #cc7a00;
+}
+.operations button:active {
+  background-color: #f3b259;
+}
+
+button:active {
+  background-color: #ddd;
+}
+
+#equals {
+  background-color: grey;
+  color: white;
+}
